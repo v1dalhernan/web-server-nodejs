@@ -1,16 +1,20 @@
 require('dotenv').config();
 
 const express = require('express');
-const hbs = require('hbs');
+const { engine } = require('express-handlebars');
 
 
 const app = express();
 
 
 
-hbs.registerPartials(__dirname + '/views/partials', function (err) {});
-
+app.engine('hbs', engine({
+    extname: '.hbs',
+    defaultLayout: false,
+    partialsDir: __dirname + '/views/partials'
+}));
 app.set('view engine', 'hbs');
+app.set('views', __dirname + '/views');
 
 
 
